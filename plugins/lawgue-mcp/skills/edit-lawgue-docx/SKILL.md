@@ -61,7 +61,9 @@ Remote 側の説明に bridge 用の `sourceUrl` / `transferToken` / `filePath` 
 ## コメント・エラー・セッション
 
 - コメントは `add_comment`（段落と UTF-8 byte offset）または `comment_on_text`
-  （文字列）を使う。実際の作成日時を ISO 8601 の `date` に指定する。
+  （文字列）を使う。
+- コメント・返信・変更履歴の作成日時は編集ツールに任せる。個別ツールでも
+  `apply_commands` でも `date` と `date_utc` を渡さない。
 - 転送トークンの期限切れは、Remote 側で転送情報を取り直す。
   保存時の競合や更新エラーでは自動上書きせず、最新文書と変更内容を確認する。
 - 「利用権を確認できません」が出た場合は、利用可能な Remote ツール
